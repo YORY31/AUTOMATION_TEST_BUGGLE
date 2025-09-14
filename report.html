@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8"/>
-    <title>report html buggle</title>
+    <title>report.html</title>
     <style>body {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 12px;
@@ -439,10 +439,10 @@ function filterTable(elem) { // eslint-disable-line no-unused-vars
 }
 </script>
     <h1>report.html</h1>
-    <p>Report generated on 11-Sep-2025 at 23:51:09 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a> v3.2.0</p>
+    <p>Report generated on 14-Sep-2025 at 18:57:51 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a> v3.2.0</p>
     <h2>Summary</h2>
-    <p>2 tests ran in 35.73 seconds. </p>
-    <p class="filter" hidden="true">(Un)check the boxes to filter the results.</p><input checked="true" class="filter" data-test-result="passed" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="passed">1 passed</span>, <input checked="true" class="filter" data-test-result="skipped" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="skipped">0 skipped</span>, <input checked="true" class="filter" data-test-result="failed" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="failed">1 failed</span>, <input checked="true" class="filter" data-test-result="error" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="error">0 errors</span>, <input checked="true" class="filter" data-test-result="xfailed" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="xfailed">0 expected failures</span>, <input checked="true" class="filter" data-test-result="xpassed" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="xpassed">0 unexpected passes</span>
+    <p>1 tests ran in 66.03 seconds. </p>
+    <p class="filter" hidden="true">(Un)check the boxes to filter the results.</p><input checked="true" class="filter" data-test-result="passed" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="passed">1 passed</span>, <input checked="true" class="filter" data-test-result="skipped" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="skipped">0 skipped</span>, <input checked="true" class="filter" data-test-result="failed" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="failed">0 failed</span>, <input checked="true" class="filter" data-test-result="error" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="error">0 errors</span>, <input checked="true" class="filter" data-test-result="xfailed" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="xfailed">0 expected failures</span>, <input checked="true" class="filter" data-test-result="xpassed" disabled="true" hidden="true" name="filter_checkbox" onChange="filterTable(this)" type="checkbox"/><span class="xpassed">0 unexpected passes</span>
     <h2>Results</h2>
     <table id="results-table">
       <thead id="results-table-head">
@@ -453,20 +453,11 @@ function filterTable(elem) { // eslint-disable-line no-unused-vars
           <th class="sortable links" col="links">Links</th></tr>
         <tr hidden="true" id="not-found-message">
           <th colspan="4">No results found. Try to check the filters</th></tr></thead>
-      <tbody class="failed results-table-row">
-        <tr>
-          <td class="col-result">Failed</td>
-          <td class="col-name">tests/test_register.py::test_register_invalido_superadmin</td>
-          <td class="col-duration">20.86</td>
-          <td class="col-links"></td></tr>
-        <tr>
-          <td class="extra" colspan="4">
-            <div class="log">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;2fad04a4d9e391aef6e0b774f69889bb&quot;)&gt;<br/><br/>    @pytest.mark.smoke<br/>    def test_register_invalido_superadmin(driver):<br/>        &quot;&quot;&quot;Intento de registro con SuperAdmin -&gt; deber�a fallar&quot;&quot;&quot;<br/>        login_page = LoginPage(driver)<br/>        login_page.open(LOGIN_URL)<br/>    <br/>        # login como SuperAdmin<br/>        login_page.login(SUPERADMIN_EMAIL, SUPERADMIN_PASSWORD)<br/>    <br/>    <br/>        driver.get(REGISTER_URL)<br/>        reg = RegisterPage(driver)<br/>    <br/>        # datos de prueba<br/>        new_user = {<br/>            &quot;firstName&quot;: &quot;AutoTest&quot;,<br/>            &quot;lastName&quot;: &quot;User&quot;,<br/>            &quot;username&quot;: &quot;autotest.user@example.com&quot;,<br/>            &quot;domain&quot;: &quot;buggle.com&quot;,<br/>            &quot;password&quot;: &quot;ssw0rd!&quot;,<br/>            &quot;role&quot;: &quot;Dev&quot;<br/>        }<br/>    <br/>        reg.register_user(<br/>            new_user[&quot;firstName&quot;],<br/>            new_user[&quot;lastName&quot;],<br/>            new_user[&quot;username&quot;],<br/>            new_user[&quot;domain&quot;],<br/>            new_user[&quot;password&quot;],<br/>            new_user[&quot;role&quot;]<br/>        )<br/>    <br/>        # verificamos que NO aparece modal de �xito<br/>        assert len(driver.find_elements(*RegisterPage.success_modal)) == 0, \<br/>            &quot;El usuario se registr� con exito, pero se esperaba fallo.&quot;<br/>    <br/>        #s� aparece mensaje de error<br/>&gt;       assert reg.get_response_error_text() != &quot;&quot;, \<br/>            &quot;No se mostro mensaje de error en el registro inv�lido.&quot;<br/><span class="error">E       AssertionError: No se mostro mensaje de error en el registro inv�lido.</span><br/><span class="error">E       assert &#x27;&#x27; != &#x27;&#x27;</span><br/><span class="error">E        +  where &#x27;&#x27; = &lt;bound method RegisterPage.get_response_error_text of &lt;pages.register_page.RegisterPage object at 0x000001C110E79950&gt;&gt;()</span><br/><span class="error">E        +    where &lt;bound method RegisterPage.get_response_error_text of &lt;pages.register_page.RegisterPage object at 0x000001C110E79950&gt;&gt; = &lt;pages.register_page.RegisterPage object at 0x000001C110E79950&gt;.get_response_error_text</span><br/><br/>tests\test_register.py:44: AssertionError<br/></div></td></tr></tbody>
       <tbody class="passed results-table-row">
         <tr>
           <td class="col-result">Passed</td>
           <td class="col-name">tests/test_login.py::test_login_invalido</td>
-          <td class="col-duration">10.35</td>
+          <td class="col-duration">61.90</td>
           <td class="col-links"></td></tr>
         <tr>
           <td class="extra" colspan="4">
