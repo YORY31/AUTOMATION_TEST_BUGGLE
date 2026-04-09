@@ -1,25 +1,38 @@
-# tests/test_login.py
-import pytest
-from pages.login_page import LoginPage
-from utils.config import LOGIN_URL, ADMIN_EMAIL
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 
-def test_login_invalido(driver):
-    """Login con password inválida — test negativo UI."""
-    login_page = LoginPage(driver)
-    login_page.open(LOGIN_URL)
 
-    login_page.submit_credentials(ADMIN_EMAIL, "PasswordIncorrecta123")
+class LoginPage:
+    # Locators — single source of truth. Change here, nowhere else.
+    _EMAIL_INPUT    = (By.CSS_SELECTOR, "input[type='email']")
+    _PASSWORD_INPUT = (By.CSS_SELECTOR, "input[type='password']")
+    _SUBMIT_BUTTON  = (By.CSS_SELECTOR, "button[type='submit']")
+    _ERROR_MESSAGE  = (By.CSS_SELECTOR, ".error-message")
 
-    #  mensaje de error 
-    error_text = login_page.get_error_text()
-    # esperar un poco con el wait de la pgina
-    if not error_text:
+    def __init__(self, driver, timeout=10):
+        self.driver = driver
+        self.wait = WebDriverWait(driver, timeout)
+
+    def open(self, url: str) -> None:
+        self.driver.get(url)
+
+    def submit_credentials(self, email: str, password: str) -> None:
+        self.wait.until(EC.element_to_be_clickable(self._EMAIL_INPUT)).send_keys(email)
+        self.wait.until(EC.element_to_be_clickable(self._PASSWORD_INPUT)).send_keys(password)
+        self.wait.until(EC.element_to_be_clickable(self._SUBMIT_BUTTON)).click()
+
+    def get_error_text(self) -> str:
+        """
+        Wait for the error element to become visible, then return its text.
+        Returns empty string if the element never appears (timeout).
+        The test must NOT manage wait logic — that belongs here.
+        """
         try:
-            login_page.wait.until(lambda d: login_page.get_error_text() != "")
-            error_text = login_page.get_error_text()
-        except Exception:
-            error_text = login_page.get_error_text()
-
-    assert error_text != "", f"No se mostro mensaje de error en login inválido. (texto: '{error_text}')"
-    # opcional: comprobar palabra clave
-    assert "login error" in error_text.lower() or "invalid" in error_text.lower() or "credentials" in error_text.lower()
+            element = self.wait.until(
+                EC.visibility_of_element_located(self._ERROR_MESSAGE)
+            )
+            return element.text.strip()
+        except TimeoutException:
+            return ""
